@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adhithyan | Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Outfit:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- EDIT GUIDE: Replace values beginning with YOUR_. Edit page text where it appears. Copy a VIDEO CARD to add a video. -->
+
+    <style>
+        :root {
+            --bg-dark: #121417;
+            --accent-green: #43f51b;
+            --text-light: #ffffff;
+            --text-gray: #b3c2d1;
+            --font-round: 'Poppins', sans-serif;
+            --font-bold: 'Oswald', Impact, sans-serif;
+            /* Optional background image: url("YOUR_BACKGROUND_IMAGE.jpg") */
+            --page-background-image: none;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: var(--page-background-image);
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            color: var(--text-light);
+            font-family: var(--font-round);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            padding: 1.5rem;
+            gap: 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: rgba(18, 20, 23, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-green);
+            text-shadow: 0 0 8px rgba(67, 245, 27, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 10% 0 10%;
+            position: relative;
+        }
+
+        .hero-left h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--text-gray);
+            text-shadow: 0 0 10px rgba(179, 194, 209, 0.2);
+        }
+
+        .hero-left h1 {
+            font-size: 5.5rem;
+            color: var(--accent-green);
+            font-family: var(--font-bold);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(67, 245, 27, 0.3);
+        }
+
+        .name-highlight {
+            display: inline-block;
+            position: relative;
+        }
+
+        .name-highlight::after {
+            content: "";
+            position: absolute;
+            left: -4%;
+            right: -7%;
+            bottom: -0.34em;
+            height: 0.42em;
+            border-top: 5px solid var(--accent-green);
+            border-radius: 50%;
+            transform: rotate(-2deg) skewX(-8deg);
+            opacity: 0.9;
+            filter: drop-shadow(1px 1px 0 rgba(67, 245, 27, 0.35));
+        }
+
+        .hero-left p {
+            color: var(--text-gray);
+            max-width: 450px;
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-right {
+            text-align: right;
+        }
+
+        /* Motion Graphics (Small, Solid Green) */
+        .hero-right h3 {
+            color: var(--accent-green);
+            font-size: 2rem;
+            font-family: var(--font-bold);
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(67, 245, 27, 0.3);
+            margin-bottom: -5px;
+        }
+
+        /* Video Editing (Large, Outline) */
+        .hero-right h1 {
+            font-size: 5rem;
+            font-family: var(--font-bold);
+            line-height: 1.1;
+            color: rgba(255, 255, 255, 0.05);
+            -webkit-text-stroke: 1px rgba(255,255,255,0.4);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border: 2px solid var(--accent-green);
+            border-radius: 50px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .btn:hover, .btn.solid {
+            background: var(--accent-green);
+            color: #000;
+            box-shadow: 0 0 15px rgba(67, 245, 27, 0.4); 
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            margin-bottom: 3rem;
+            font-family: var(--font-bold);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .section-title span {
+            color: var(--accent-green);
+            text-shadow: 0 0 12px rgba(67, 245, 27, 0.3);
+        }
+
+        /* --- ABOUT SECTION STYLES --- */
+        #about {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 5%;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        /* Top Layout */
+        .about-top-layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+        }
+
+        .about-text-area {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pill-heading {
+            display: inline-block;
+            background: linear-gradient(90deg, rgba(67,245,27,0.8) 0%, rgba(67,245,27,0.2) 100%);
+            color: var(--text-light);
+            font-family: var(--font-bold);
+            font-size: 3rem;
+            padding: 10px 60px 10px 20px;
+            border-radius: 50px 0 0 50px;
+            margin-bottom: 2rem;
+            margin-left: -20px;
+        }
+
+        .about-text-area p {
+            color: var(--text-gray);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .about-text-area .greeting {
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image-area {
+            flex: 1;
+            position: relative;
+            align-self: stretch;
+            min-height: 320px;
+            isolation: isolate;
+        }
+
+        .about-image-area::before {
+            content: '';
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            border: 1px solid rgba(67, 245, 27, 0.2);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            z-index: 0;
+            top: -10%;
+            left: -10%;
+        }
+
+        .about-image-area::after {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            width: 165%;
+            aspect-ratio: 1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 42%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 42%);
+            background: radial-gradient(
+                circle,
+                rgba(67, 245, 27, 0.2) 0%,
+                rgba(67, 245, 27, 0.1) 35%,
+                rgba(67, 245, 27, 0.035) 58%,
+                transparent 72%
+            );
+            pointer-events: none;
+        }
+
+        .about-portrait-frame {
+            position: absolute;
+            z-index: 1;
+            top: -2%;
+            right: -2%;
+            bottom: -4%;
+            left: -2%;
+            overflow: hidden;
+        }
+
+        .about-portrait-frame::after {
+            content: '';
+            position: absolute;
+            inset: 38% 0 0;
+            background: linear-gradient(to bottom, transparent 0%, var(--bg-dark) 100%);
+            pointer-events: none;
+        }
+        
+        .about-portrait {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            object-position: center bottom;
+        }
+
+        .about-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(67, 245, 27, 0.45), transparent);
+            box-shadow: 0 0 10px rgba(67, 245, 27, 0.2);
+        }
+
+        /* Stats Layout */
+        .about-stats-layout {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 4rem;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stats-left {
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .small-tag {
+            color: var(--accent-green);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .stats-left h3 {
+            font-size: 2.2rem;
+            font-family: var(--font-round);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .stats-left p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        /* Software icons */
+        .software-stack {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: -0.75rem;
+        }
+
+        .software-stack .small-tag {
+            margin: 0;
+            color: var(--text-light);
+            font-family: var(--font-round);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .software-icons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .software-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(67, 245, 27, 0.1);
+            border: 1px solid rgba(67, 245, 27, 0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-bold);
+            font-size: 1.05rem;
+            color: var(--accent-green);
+            box-shadow: 0 0 10px rgba(67, 245, 27, 0.1);
+            transition: opacity 0.45s ease, transform 0.45s ease, background 0.3s ease, box-shadow 0.3s ease;
+            cursor: default;
+        }
+
+        .has-scroll-reveal .software-icon {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .software-icon.is-visible,
+        .has-scroll-reveal .software-icon.is-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .software-icon:nth-child(even) {
+            transition-delay: 0.12s;
+        }
+
+        .software-icon:hover {
+            transform: translateY(-3px);
+            background: rgba(67, 245, 27, 0.25);
+            box-shadow: 0 0 15px rgba(67, 245, 27, 0.3);
+        }
+
+        .has-scroll-reveal .about-stats-layout .about-reveal {
+            opacity: 0;
+            transform: translateX(-24px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .about-stats-layout .about-reveal.is-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .about-stats-layout .stats-right .stat-info p.about-reveal {
+            transition-delay: 0.12s;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .has-scroll-reveal .software-icon,
+            .has-scroll-reveal .about-stats-layout .about-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        .stats-right {
+            flex: 1.2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .stats-right::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .stats-right::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 1px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1rem;
+            z-index: 1;
+            background: var(--bg-dark);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(67, 245, 27, 0.1);
+            border: 1px solid rgba(67, 245, 27, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-green);
+            font-size: 1.2rem;
+            overflow: hidden;
+        }
+
+        .stat-icon i {
+            display: inline-block;
+            opacity: 0;
+            transform: translateX(-8px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .stat-item:nth-child(even) .stat-icon i {
+            transform: translateX(8px);
+        }
+
+        .stat-item .stat-icon.is-visible i {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .stat-icon i {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        .stat-info h4 {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin: 0;
+            line-height: 1;
+        }
+
+        .stat-info p {
+            color: var(--text-gray);
+            margin: 5px 0 0 0;
+            font-size: 0.85rem;
+        }
+
+        /* Works Section */
+        .works-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5rem;
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .work-item h3 {
+            margin-bottom: 0.5rem;
+            color: var(--accent-green);
+            font-family: var(--font-round);
+            font-weight: 600;
+            font-size: 2.2rem; 
+            text-shadow: 0 0 10px rgba(67, 245, 27, 0.2);
+        }
+        
+        .work-item p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-wrapper .video-placeholder {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            margin: 0;
+            padding: 1rem;
+            color: var(--text-gray);
+            text-align: center;
+        }
+
+        .external-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Contact Section */
+        #contact .section-title {
+            font-family: var(--font-round);
+            font-weight: 400;
+            text-transform: capitalize;
+            font-size: 3rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(67, 245, 27, 0.4);
+        }
+
+        /* --- THE REAL MOBILE FIX: Mini-PC Layout --- */
+        @media (max-width: 900px) {
+            section { padding: 80px 3% 40px; }
+            .hero-left h1 { font-size: 4rem; }
+            .hero-right h1 { font-size: 3.5rem; }
+            .about-stats-layout { padding: 2rem; gap: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            /* Navbar */
+            nav { padding: 0.8rem 0.5rem; gap: 8px; flex-wrap: nowrap; justify-content: center; }
+            nav a { font-size: 0.65rem; letter-spacing: 0; }
+            
+            section { padding: 80px 10px 40px; }
+
+            /* Mini-PC Hero */
+            .hero { flex-direction: row; gap: 10px; text-align: left; padding: 100px 10px 40px; min-height: 50vh; align-items: center; justify-content: space-between; flex-wrap: nowrap; }
+            .hero-left { width: 55%; text-align: left; }
+            .hero-right { width: 45%; text-align: right; }
+            
+            .hero-left h2 { font-size: 0.9rem; margin-bottom: 5px; }
+            .hero-left h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+            .hero-left p { font-size: 0.65rem; line-height: 1.4; margin-bottom: 1rem; width: 100%; max-width: 100%; }
+            .hero-right h3 { font-size: 0.75rem; letter-spacing: 0; margin-bottom: 2px; }
+            .hero-right h1 { font-size: 1.8rem; line-height: 1; -webkit-text-stroke: 0.5px rgba(255,255,255,0.4); }
+            
+            .btn { padding: 8px 12px; font-size: 0.65rem; }
+
+            /* Mini-PC About Top */
+            #about { padding: 40px 10px; --about-content-gap: 2rem; gap: var(--about-content-gap); }
+            .about-top-layout { flex-direction: row; gap: 10px; text-align: left; flex-wrap: nowrap; align-items: stretch; }
+            .about-text-area { width: 55%; max-width: 100%; }
+            .about-image-area { width: 45%; min-height: 0; aspect-ratio: auto; align-self: stretch; }
+            .about-image-area::after { width: 125%; }
+            .about-portrait-frame { bottom: calc(1px - var(--about-content-gap)); }
+            .about-portrait-frame::after { display: none; }
+            .about-portrait {
+                position: absolute;
+                left: 50%;
+                bottom: 0;
+                width: auto;
+                height: auto;
+                max-width: 100%;
+                max-height: 100%;
+                transform: translateX(-50%);
+                -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, 0.75) 88%, transparent 100%);
+                mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, 0.75) 88%, transparent 100%);
+            }
+            
+            .pill-heading { font-size: 1.2rem; padding: 5px 15px 5px 10px; margin: 0 0 1rem -10px; }
+            .about-text-area p { font-size: 0.65rem; line-height: 1.4; margin-bottom: 0.5rem; }
+            /* Mini-PC About Stats */
+            .about-stats-layout { flex-direction: row; gap: 15px; padding: 1rem; text-align: left; align-items: flex-start; flex-wrap: nowrap; }
+            .stats-left { width: 50%; max-width: 100%; display: flex; flex-direction: column; }
+            .stats-left h3 { font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.2; }
+            .stats-left p { font-size: 0.6rem; margin-bottom: 1rem; line-height: 1.4; }
+            .small-tag { font-size: 0.6rem; margin-bottom: 0.5rem; }
+            
+            .software-stack { gap: 0.25rem; margin-top: -0.25rem; }
+            .software-stack .small-tag { font-size: 0.7rem; }
+            .software-icons { gap: 6px; }
+            .software-icon { width: 34px; height: 34px; font-size: 0.85rem; }
+            
+            .stats-right { width: 50%; gap: 10px; }
+            .stats-right::before, .stats-right::after { display: block; }
+            .stat-item { flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0.5rem; gap: 5px; }
+            .stat-icon { width: 28px; height: 28px; font-size: 0.8rem; border-radius: 8px; }
+            .stat-info h4 { font-size: 1rem; }
+            .stat-info p { font-size: 0.55rem; margin: 0; }
+
+            /* Works & Contact scaling */
+            .section-title { font-size: 1.8rem; margin-bottom: 1.5rem; }
+            .works-list { gap: 2rem; margin-bottom: 2rem; }
+            .work-item h3 { font-size: 1.3rem; }
+            .work-item p { font-size: 0.75rem; line-height: 1.5; }
+            .external-links { gap: 10px; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            
+            #contact .section-title { font-size: 1.5rem; }
+            .social-buttons { gap: 10px; }
+            .social-btn { padding: 8px 15px; font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#works">Works</a>
+        <a href="#contact">Connect</a>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-left">
+            <h2>Hi I'm</h2>
+            <h1 class="name-highlight">Adhithyan</h1>
+            <p>I blend structured editing with visual storytelling to build immersive video experiences. Specializing in flow edits, motion graphics, and clean design.</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="#works" class="btn solid">View Projects</a>
+                <a href="#contact" class="btn">Connect</a>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <h3>MOTION GRAPHICS &</h3>
+            <h1>VIDEO<br>EDITING</h1>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <!-- Part 1: Text on left, image on right -->
+        <div class="about-top-layout">
+            <div class="about-text-area">
+                <div class="pill-heading">About me</div>
+                <p class="greeting">Hi!</p>
+                <p>My name is <span style="color: var(--text-light); font-weight: 600;">Adhithyan.</span></p>
+                <p>I am a Video Editor and Motion Graphics creator based in Kerala, with experience through various high-impact freelance projects.</p>
+                <p>My objective: Challenge myself in a new environment to learn, develop, and improve my skills through different flow edits and contribute more with my visual storytelling abilities.</p>
+            </div>
+
+            <div class="about-image-area">
+                <div class="about-portrait-frame">
+                    <!-- EDIT PORTRAIT: Keep Salesman.png beside this file, or change the path to your own photo. -->
+                    <img src="Salesman.png" alt="Adhithyan" class="about-portrait">
+                </div>
+            </div>
+        </div>
+
+        <div class="about-divider" aria-hidden="true"></div>
+
+        <!-- Part 2: Stats Grid -->
+        <div class="about-stats-layout">
+            <div class="stats-left">
+                <span class="small-tag">ABOUT ME</span>
+                <h3>I'm passionate about creating digital solutions</h3>
+                <p class="about-reveal">With years of experience in video editing and web development, I help bring ideas to life through clean, efficient, and immersive visuals.</p>
+                <a href="#contact" class="btn"><i class="fa-regular fa-user"></i> Learn More About Me</a>
+            </div>
+            
+            <div class="stats-right">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-regular fa-calendar"></i></div>
+                    <div class="stat-info">
+                        <h4>3+</h4>
+                        <p class="about-reveal">Years Experience</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-solid fa-code"></i></div>
+                    <div class="stat-info">
+                        <h4>50+</h4>
+                        <p class="about-reveal">Projects Completed</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-regular fa-face-smile"></i></div>
+                    <div class="stat-info">
+                        <h4>30+</h4>
+                        <p class="about-reveal">Happy Clients</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="stat-info">
+                        <h4>100%</h4>
+                        <p class="about-reveal">Client Satisfaction</p>
+                    </div>
+                </div>
+                <div class="software-stack">
+                    <span class="small-tag">Software I Use</span>
+                    <div class="software-icons">
+                        <div class="software-icon" title="Premiere Pro">Pr</div>
+                        <div class="software-icon" title="After Effects">Ae</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works Section -->
+    <section id="works">
+        <h2 class="section-title">MY <span>WORKS.</span></h2>
+        
+        <div class="works-list">
+            <!-- VIDEO CARD TEMPLATE: Copy one complete .work-item to add another video. Change its title, description, and data-video-id. -->
+            <!-- 1. Showreel -->
+            <div class="work-item">
+                <h3>Showreel</h3>
+                <p>A fast-paced compilation of my best editing work, showcasing transitions, timing, and pure visual energy.</p>
+                <div class="video-wrapper">
+                    <!-- Replace the value in data-video-id with the 11-character ID from this video's YouTube link. -->
+                    <iframe data-video-id="YzCdgniQrJw" title="Showreel" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- 2. Documentary Editing -->
+            <div class="work-item">
+                <h3>Documentary Editing</h3>
+                <p>Long-form storytelling focused on pacing, narrative structure, and keeping the viewer hooked from start to finish.</p>
+                <div class="video-wrapper">
+                    <iframe data-video-id="ADsRsS2owHk" title="Documentary Editing" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- 3. Flow Edits -->
+            <div class="work-item">
+                <h3>Flow Edits</h3>
+                <p>Smooth, heavily stylized edits where motion graphics and footage melt together seamlessly.</p>
+                <div class="video-wrapper">
+                    <iframe data-video-id="YOUR_FLOW_VIDEO_ID" title="Flow Edits" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- 4. SaaS Animations -->
+            <div class="work-item">
+                <h3>SaaS Animations</h3>
+                <p>Clean, professional product animations designed to break down software features into engaging visuals.</p>
+                <div class="video-wrapper">
+                    <iframe data-video-id="zb-nphpyGYo" title="SaaS Animations" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- MORE WORK LINKS: Replace each YOUR_... value with the full webpage URL. -->
+        <div class="external-links">
+            <a href="YOUR_PHOTO_EDITS_PAGE_URL" target="_blank" rel="noopener noreferrer" class="btn solid"><i class="fa-solid fa-image"></i> View Photo Edits & Posters</a>
+            <a href="https://drive.google.com/drive/folders/1_G1la2Q7BpBX33uwVVPbc45rrMbXAlOG?usp=sharingL" target="_blank" rel="noopener noreferrer" class="btn solid"><i class="fa-solid fa-folder-open"></i> View More Works</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Connect with me</h2>
+        
+        <!-- CONTACT LINKS: Replace the sample values with your own. WhatsApp needs country code + digits, without +, spaces, or dashes. -->
+        <div class="social-buttons">
+            <a href="https://wa.me/8547339951" target="_blank" rel="noopener noreferrer" class="social-btn">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="mailto:adhinbr1@gmail.com" class="social-btn">
+                <i class="fa-solid fa-envelope"></i> Gmail
+            </a>
+            <a href="https://www.instagram.com/adhiyee.in/" target="_blank" rel="noopener noreferrer" class="social-btn">
+                <i class="fa-brands fa-instagram"></i> Instagram
+            </a>
+            <a href="https://discord.com/users/967655374125682688" target="_blank" rel="noopener noreferrer" class="social-btn">
+                <i class="fa-brands fa-discord"></i> Discord
+            </a>
+        </div>
+    </section>
+
+    <script>
+        document.querySelectorAll('.video-wrapper iframe[data-video-id]').forEach((iframe) => {
+            const videoId = iframe.dataset.videoId.trim();
+
+            if (!/^[\w-]{11}$/.test(videoId)) {
+                const placeholder = document.createElement('p');
+                placeholder.className = 'video-placeholder';
+                placeholder.textContent = 'Add this video ID (11 characters) to the data-video-id attribute.';
+                iframe.replaceWith(placeholder);
+                return;
+            }
+
+            const embedUrl = new URL(`https://www.youtube.com/embed/${encodeURIComponent(videoId)}`);
+            embedUrl.search = new URLSearchParams({
+                autoplay: '1',
+                mute: '1',
+                playsinline: '1',
+                loop: '1',
+                playlist: videoId,
+                rel: '0'
+            }).toString();
+            iframe.src = embedUrl.toString();
+        });
+
+        const scrollRevealItems = document.querySelectorAll(
+            '.stat-icon, .software-icon, .about-stats-layout .about-reveal'
+        );
+
+        if ('IntersectionObserver' in window) {
+            document.documentElement.classList.add('has-scroll-reveal');
+            const scrollRevealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            scrollRevealItems.forEach((item) => scrollRevealObserver.observe(item));
+        } else {
+            scrollRevealItems.forEach((item) => item.classList.add('is-visible'));
+        }
+    </script>
+</body>
+</html>
